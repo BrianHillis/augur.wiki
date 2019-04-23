@@ -110,6 +110,6 @@ methods:{
 ## Unit Test(TO BE DONE)
 * We need to test search function using at least 2 different key words:
   1) Some of the projects contain these key words(Success scenario)
-  2）None of the projects contains these key words(Should return some warning)
+  2) None of the projects contains these key words(Should return some warning)
 
 
