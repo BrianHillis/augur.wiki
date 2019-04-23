@@ -26,6 +26,10 @@ from projects a, repos b
 where a.id = b.projects_id
 group by a.id
 order by a.name
+
+## User Interface
+
+
 ## Link to our EC2 instance:
 
  http://ec2-3-17-10-157.us-east-2.compute.amazonaws.com:3333/
@@ -67,19 +71,41 @@ Database Usage
     - This use case did not require database access, as it relied solely on the arrays made available through Vue.js for sorting
 ## Use case 3:
 
-System Requirements
+ System Requirements
 
     - This use case requires accessing the array of projects and directly manipulating the HTML DOM
 
-    - Additionally, this use case requires searching and a complete re-arrangement of the home page
+    - Additionally, this use case requires searching through all projects and return projects whose name contain key words.At last we need to re-arrange of the home page
 
   Design Decisions
 
-    - I chose to use a very simple layout with a full-width selector and a left-aligned button for the sake of simplicity and to have the smallest footprint without looking too bad
+    - I chose to use <input> element to create the search bar.And I wrote a command to get the key word.
+`var searchItem = document.getElementById("search").value;` once users key in some words, we can trigger the searching query like this: `searchItem.onclick = getSearchResults;`
 
-    - I chose to otherwise keep the re-arranged layout the same after a sort for the sake of consistency
+    - I am still working on how to get a full array of projects' names from the HTML.After that I am going to finish search function like this:
+
+methods:{
+    search(){
+        this.projectslist=[];
+        for(let i=0;i<this.newlist.length;i++){
+            //if not contain key word, then return -1
+            if(this.projectlist[i].value.indexOf(this.searchval)>=0){
+                this.projectslist.push(this.projectlist[i]);
+            }         
+        }
+        return this.projectslist;    
+    },    
+
 
   Database Usage
 
-    - This use case did not require database access, as it relied solely on the arrays made available through Vue.js for sorting
+    - This use case did not require database access, as it relied solely on the arrays made available through Vue.js for searching.
+
+
+
+
+## Unit Test(FINISHED)
+
+
+## Unit Test(TO BE DONE)
 
