@@ -34,6 +34,9 @@ order by a.name
 
  http://ec2-3-17-10-157.us-east-2.compute.amazonaws.com:3333/
 
+## Backlog End
+[DownloadRepos.vue](https://github.com/BrianHillis/augur/blob/master/frontend/app/components/DownloadedReposCard.vue)
+
 ## Use case 1: Home Page redesign
 
  * System requirements
